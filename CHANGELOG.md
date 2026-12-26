@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-26
+
+Compatibility with current MineColonies. There are no new features, and worlds from 0.7.0 keep their data.
+
+### Changed
+
+- The mod now needs MineColonies 1.1.1456 or newer. MineColonies rewrote its inventory code in 1.1.1451, so one jar can't work with both sides of that change. If you play on an older MineColonies, stay on 0.7.0.
+
+### Fixed
+
+- Asking a colonist to tell you when they find something works again, and so do the question which guards lack gear and the order to arm them. All three failed on MineColonies 1.1.1451 and newer.
+
 ## [0.7.0] - 2026-11-02
 
 The last version for now: development moves to a new mod built around the colony's social life and a town hall panel, with AI as an optional add-on later.
@@ -394,7 +406,8 @@ The last version for now: development moves to a new mod built around the colony
 - A colony conversation that ended while a reply was still on its way no longer comes back to life.
 - Old conversations that are fully written down no longer pile up in the world's data.
 
-[Unreleased]: https://github.com/JerTheFox/minecolonies-living-colonists/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/JerTheFox/minecolonies-living-colonists/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/JerTheFox/minecolonies-living-colonists/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/JerTheFox/minecolonies-living-colonists/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/JerTheFox/minecolonies-living-colonists/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/JerTheFox/minecolonies-living-colonists/compare/v0.4.0...v0.5.0

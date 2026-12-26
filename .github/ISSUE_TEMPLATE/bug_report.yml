@@ -38,7 +38,7 @@ body:
     id: minecolonies-version
     attributes:
       label: MineColonies version
-      placeholder: 1.1.1405
+      placeholder: 1.1.1456
     validations:
       required: true
 

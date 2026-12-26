@@ -3,11 +3,11 @@
 # Living Colonists for MineColonies
 
 > [!IMPORTANT]
-> **This project is frozen.** While building it, I realised it was going the wrong way. Chatting with colonists through a language model turned out less fun than actually playing with them: the notebook, friendship, gifts, birthdays, holidays, letters. That is what I wanted from the start. So I'm working on a new mod built around that: the colony's social life plus a panel in the town hall to run the colony from one place, with AI only as an optional add-on later. 0.7.0 is the last version of this one for now, and it plays without an API key too. There will be an update later, when the new mod is ready.
+> **This project is frozen.** While building it, I realised it was going the wrong way. Chatting with colonists through a language model turned out less fun than actually playing with them: the notebook, friendship, gifts, birthdays, holidays, letters. That is what I wanted from the start. So I'm working on a new mod built around that: the colony's social life plus a panel in the town hall to run the colony from one place, with AI only as an optional add-on later. 0.7.1 is the last version of this one for now, and it plays without an API key too. There will be an update later, when the new mod is ready.
 
 A [MineColonies](https://github.com/ldtteam/minecolonies) addon for NeoForge that lets colonists talk in text chat almost like other players. They start conversations, answer you, remember what you told them and gossip about the colony with each other. The words come from a language model behind any OpenAI-compatible API: DeepSeek, Gemini, OpenRouter, or a model running on your own machine.
 
-> **Status: 0.7.0, frozen.** Everything below works and is played on our home server. Read the [changelog](CHANGELOG.md) before updating and keep a backup of your world.
+> **Status: 0.7.1, frozen.** Everything below works and is played on our home server. Read the [changelog](CHANGELOG.md) before updating and keep a backup of your world.
 
 > **A language model is optional.** With an OpenAI-compatible API key (paid by use) or a local model, for example in Ollama, colonists talk in free chat. Without one they still greet you, react to the colony's life in set lines and talk to you through a menu.
 
@@ -48,8 +48,8 @@ You look at the baker and press **U**: whatever you type now goes to him. You as
 | Minecraft | 1.21.1 |
 | NeoForge | 21.1.264 |
 | Java | 21 |
-| MineColonies | 1.1.1405 or newer 1.1.x (checked: 1.1.1405 to 1.1.1407) |
-| Structurize | as your MineColonies needs (1.0.832 or newer) |
+| MineColonies | 1.1.1456 or newer 1.1.x (checked: 1.1.1456) |
+| Structurize | as your MineColonies needs (1.0.837 or newer) |
 | BlockUI | as your MineColonies needs (1.0.199 or newer) |
 | Domum Ornamentum | as your MineColonies needs (1.0.223 or newer) |
 
