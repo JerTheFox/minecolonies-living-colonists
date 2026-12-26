@@ -3,11 +3,11 @@
 # Living Colonists for MineColonies
 
 > [!IMPORTANT]
-> **This project is frozen.** While building it, I realised it was going the wrong way. Chatting with colonists through a language model turned out less fun than actually playing with them: the notebook, friendship, gifts, birthdays, holidays, letters. That is what I wanted from the start. So I'm working on a new mod built around that: the colony's social life plus a panel in the town hall to run the colony from one place, with AI only as an optional add-on later. 0.7.1 is the last version of this one for now, and it plays without an API key too. There will be an update later, when the new mod is ready.
+> **This project is frozen.** While building it, I realised it was going the wrong way. Chatting with colonists through a language model turned out less fun than actually playing with them: the notebook, friendship, gifts, birthdays, holidays, letters. That is what I wanted from the start. So I'm working on a new mod built around that: the people of the colony, their friendship, holidays and requests, with AI only as an optional add-on later. 0.7.1 is the last version of this one for now, and it plays without an API key too. There will be an update later, when the new mod is ready.
 
 A [MineColonies](https://github.com/ldtteam/minecolonies) addon for NeoForge that lets colonists talk in text chat almost like other players. They start conversations, answer you, remember what you told them and gossip about the colony with each other. The words come from a language model behind any OpenAI-compatible API: DeepSeek, Gemini, OpenRouter, or a model running on your own machine.
 
-> **Status: 0.7.1, frozen.** Everything below works and is played on our home server. Read the [changelog](CHANGELOG.md) before updating and keep a backup of your world.
+> **Status: 0.7.1, frozen.** This version only makes the mod work with current MineColonies, there is nothing new in it. It was checked in a test world, and 0.7.0 was played on our home server. Read the [changelog](CHANGELOG.md) before updating and keep a backup of your world.
 
 > **A language model is optional.** With an OpenAI-compatible API key (paid by use) or a local model, for example in Ollama, colonists talk in free chat. Without one they still greet you, react to the colony's life in set lines and talk to you through a menu.
 
@@ -181,7 +181,7 @@ Next: small quests from colonists with a reward.
 
 ## About this project
 
-This is my project. I'm a sysadmin, not a Java developer: I decide what the mod does and how colonists behave, review and approve each change, fix things by hand when needed and play every build on our server before it's released. Claude writes most of the code.
+This is my project. I'm a sysadmin, not a Java developer: I decide what the mod does and how colonists behave, review and approve each change, and fix things by hand when needed. Builds are played on our server or checked in a test world before release. Claude writes most of the code.
 
 It started as a private mod for my home server. We had been running Talking Colonists with Colonist Errands: voice conversations with colonists through Gemini Live. I wanted text chat, a free choice of model provider, and colonists who live their own lives in chat. Since others might want the same, I decided to publish it.
 
