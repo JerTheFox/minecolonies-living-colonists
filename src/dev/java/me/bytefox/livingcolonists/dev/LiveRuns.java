@@ -32,6 +32,9 @@ public final class LiveRuns {
     private static int waited;
     private static boolean ready;
     private static ErrandChecks errandChecks;
+    private static Everyday everyday;
+    /** Chat the client answers {@link Everyday} with; it goes no further. */
+    static final String TOLD = "[live run] told: ";
 
     private LiveRuns() {
     }
@@ -40,12 +43,23 @@ public final class LiveRuns {
         return System.getProperty("livingcolonists.liveRun", "");
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public static void started(ServerStartedEvent event) {
         ModLog.info("Live run: dev hooks loaded{}", run().isEmpty() ? "" : ", run " + run());
-        if (run().equals("nomodel")) {
+        if (run().equals("everyday")) {
+            Everyday.compareSaved(event.getServer());
+        }
+        if (run().equals("nomodel") || run().equals("everyday")) {
             // The colony without a language model (#68).
             me.bytefox.livingcolonists.Config.USE_MODEL.set(false);
+        }
+    }
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
+    public static void chat(net.neoforged.neoforge.event.ServerChatEvent event) {
+        if (everyday != null && event.getRawText().startsWith(TOLD)) {
+            everyday.told(event.getRawText().substring(TOLD.length()));
+            event.setCanceled(true);
         }
     }
 
@@ -61,6 +75,9 @@ public final class LiveRuns {
         MinecraftServer server = event.getServer();
         if (errandChecks != null) {
             errandChecks.tick();
+        }
+        if (everyday != null) {
+            everyday.tick();
         }
         // After a restart: no player needed, only the colony (#64).
         if (run().equals("errands-restart") && !ready && server.getTickCount() > SETTLE_TICKS) {
@@ -86,6 +103,11 @@ public final class LiveRuns {
         if (run().equals("errands")) {
             ModLog.info("Live run errands: starting with {} in {}", player.getGameProfile().getName(), colony.getName());
             errandChecks = new ErrandChecks(server, player, colony);
+            ready = true;
+            return;
+        }
+        if (run().equals("everyday")) {
+            everyday = new Everyday(server, player, colony);
             ready = true;
             return;
         }

@@ -28,6 +28,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.items.IItemHandler;
 
@@ -390,8 +391,20 @@ final class ErrandChecks {
                     "bonemeal", "rapid", "deep", "first aid", "lucky")) {
                 JsonObject reply = call("start_research", citizen, args("research", research), "research " + research);
                 if (reply.has("waiting_for_yes")) {
+                    if (!research.equals("stamina")) {
+                        int started = errands.confirm(player);
+                        return started == 1 ? "PASS, " + research + " started" : "FAIL, " + research + " didn't start (cost?)";
+                    }
+                    // A player in survival pays: one carrot.
+                    GameType mode = player.gameMode.getGameModeForPlayer();
+                    player.setGameMode(GameType.SURVIVAL);
+                    player.getInventory().add(new ItemStack(Items.CARROT, 5));
+                    int carrots = player.getInventory().countItem(Items.CARROT);
                     int started = errands.confirm(player);
-                    return started == 1 ? "PASS, " + research + " started" : "FAIL, " + research + " didn't start (cost?)";
+                    int paid = carrots - player.getInventory().countItem(Items.CARROT);
+                    player.setGameMode(mode);
+                    return started == 1 && paid <= 1 ? "PASS, " + research + " started, the player paid " + paid
+                            : "FAIL, " + research + (started == 1 ? " started" : " didn't start") + ", the player paid " + paid;
                 }
             }
             return "FAIL, no research could start";

@@ -150,7 +150,7 @@ public final class NotifyWhen implements Errand {
 
     private static int count(ICitizenData citizen, Item item) {
         return citizen.getInventory() == null ? 0
-                : InventoryUtils.getItemCountInItemHandler(citizen.getInventory(), stack -> stack.is(item));
+                : InventoryUtils.getItemCount(citizen.getInventory(), item);
     }
 
     private static int number(String text) {

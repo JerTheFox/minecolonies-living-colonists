@@ -33,6 +33,7 @@ import com.minecolonies.core.colony.jobs.guard.JobRanger;
 import me.bytefox.livingcolonists.llm.ToolSpec;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
@@ -76,12 +77,13 @@ public final class GuardGear {
                 }
             }
             EquipmentTypeEntry weapon = weapon(job);
-            if (weapon != null && !InventoryUtils.hasItemHandlerEquipmentWithLevel(inventory, weapon, 0, maxLevel)) {
+            if (weapon != null && !InventoryUtils.hasItem(inventory,
+                    (ItemStack stack) -> ItemStackUtils.hasEquipmentLevel(stack, weapon, 0, maxLevel))) {
                 missing.add(weapon.getDisplayName().getString().toLowerCase());
                 types.add(weapon);
             }
             if ((job instanceof JobKnight || job instanceof JobCavalry)
-                    && InventoryUtils.findFirstSlotInItemHandlerWith(inventory, Items.SHIELD) == -1) {
+                    && !InventoryUtils.hasItem(inventory, Items.SHIELD)) {
                 missing.add("shield");
             }
             lacks.add(new Lack(guard, hut, missing, types));
